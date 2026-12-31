@@ -1,0 +1,1215 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b20">
+<title>Vya's Secret Garden ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101b20;
+  --pink: #f6a9c4;
+  --green: #b4d9bd;
+  --cream: #fff8ed;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Quicksand, sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.page {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 48px 20px 25px;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 110%, #294a3a 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 10%, #263d3a 0%, transparent 40%),
+    #101b20;
+}
+
+.page.active {
+  display: flex;
+  animation: enter .65s ease both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+.script {
+  font-family: "Great Vibes", cursive;
+  color: var(--pink);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #a9cbb2;
+  margin-bottom: 17px;
+}
+
+.description {
+  color: #c3c9c3;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 430px;
+  margin-top: 14px;
+}
+
+.primary-btn {
+  padding: 14px 30px;
+  margin-top: 27px;
+  border-radius: 30px;
+  color: #14231d;
+  font-weight: 700;
+  border: 1px solid #d3ead4;
+  background: linear-gradient(135deg, #d6edce, #f3c4d5);
+  box-shadow: 0 5px 30px #c5e6ce22;
+  transition: .25s;
+}
+
+.primary-btn:active {
+  transform: scale(.96);
+}
+
+.secondary-btn {
+  color: #d3dfd3;
+  background: transparent;
+  border: 1px solid #526b5c;
+  border-radius: 25px;
+  padding: 11px 24px;
+  margin-top: 12px;
+}
+
+.nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  gap: 7px;
+}
+
+.nav i {
+  width: 22px;
+  height: 3px;
+  border-radius: 5px;
+  background: #52675a;
+}
+
+.nav i.done {
+  background: #eeb4c8;
+}
+
+/* STARS */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff4d9;
+  box-shadow: 0 0 9px #fff;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+/* CUTE CAT */
+
+.cat-container {
+  width: 220px;
+  height: 230px;
+  position: relative;
+  margin: 20px 0 8px;
+  cursor: pointer;
+  animation: catFloat 3s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes catFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.cat-body {
+  position: absolute;
+  width: 135px;
+  height: 110px;
+  bottom: 5px;
+  left: 42px;
+  border-radius: 50% 50% 42% 42%;
+  background: #fffaf3;
+  border: 2px solid #e8d8d0;
+  box-shadow: inset -8px -7px #eadfd9;
+}
+
+.cat-ear {
+  position: absolute;
+  top: 17px;
+  height: 67px;
+  width: 58px;
+  background: #fffaf3;
+  border: 2px solid #e8d8d0;
+  border-radius: 70% 70% 10% 10%;
+  z-index: 1;
+}
+
+.cat-ear.left {
+  left: 49px;
+  transform: rotate(-22deg);
+}
+
+.cat-ear.right {
+  right: 49px;
+  transform: rotate(22deg);
+}
+
+.cat-ear:after {
+  content: "";
+  position: absolute;
+  background: #eaa8b8;
+  width: 27px;
+  height: 39px;
+  left: 13px;
+  top: 13px;
+  border-radius: 70% 70% 10% 10%;
+}
+
+.cat-head {
+  position: absolute;
+  width: 150px;
+  height: 135px;
+  left: 35px;
+  top: 43px;
+  border-radius: 48% 48% 45% 45%;
+  background: #fffaf3;
+  border: 2px solid #e8d8d0;
+  z-index: 2;
+  box-shadow: inset -7px -7px #eadfd9;
+}
+
+.cat-eye {
+  position: absolute;
+  width: 10px;
+  height: 15px;
+  top: 57px;
+  background: #35423d;
+  border-radius: 50%;
+}
+
+.cat-eye.left { left: 39px; }
+.cat-eye.right { right: 39px; }
+
+.cat-eye:after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 3px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+
+.cat-cheek {
+  position: absolute;
+  top: 79px;
+  height: 12px;
+  width: 23px;
+  border-radius: 50%;
+  background: #f4b4c4;
+}
+
+.cat-cheek.left { left: 13px; }
+.cat-cheek.right { right: 13px; }
+
+.cat-nose {
+  position: absolute;
+  top: 80px;
+  left: 68px;
+  width: 11px;
+  height: 8px;
+  background: #df91a7;
+  border-radius: 50%;
+}
+
+.cat-mouth {
+  position: absolute;
+  top: 88px;
+  left: 64px;
+  font-size: 16px;
+  color: #a47a80;
+}
+
+.cat-bow {
+  position: absolute;
+  top: 30px;
+  right: 19px;
+  z-index: 6;
+  font-size: 37px;
+  transform: rotate(18deg);
+}
+
+.cat-paw {
+  position: absolute;
+  z-index: 4;
+  bottom: 5px;
+  height: 28px;
+  width: 43px;
+  border-radius: 50%;
+  background: #fffaf3;
+  border: 2px solid #e8d8d0;
+}
+
+.cat-paw.left { left: 56px; }
+.cat-paw.right { right: 56px; }
+
+/* REAL SCRATCHING ARM */
+
+.scratch-arm {
+  position: absolute;
+  z-index: 8;
+  width: 47px;
+  height: 30px;
+  right: 35px;
+  bottom: 27px;
+  background: #fffaf3;
+  border: 2px solid #e8d8d0;
+  border-radius: 50%;
+  transform-origin: 10px 15px;
+  transform: rotate(-15deg);
+}
+
+.scratch-arm::after {
+  content: "•••";
+  position: absolute;
+  bottom: -7px;
+  left: 10px;
+  color: #e9b1c1;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.cat-container.scratching .scratch-arm {
+  animation: pawScratch .75s ease-in-out 3;
+}
+
+@keyframes pawScratch {
+  0% {
+    transform: rotate(-15deg) translate(0,0);
+  }
+  15% {
+    transform: rotate(-65deg) translate(5px,-17px);
+  }
+  30% {
+    transform: rotate(-5deg) translate(15px,-3px);
+  }
+  45% {
+    transform: rotate(-65deg) translate(5px,-17px);
+  }
+  60% {
+    transform: rotate(-5deg) translate(15px,-3px);
+  }
+  75% {
+    transform: rotate(-65deg) translate(5px,-17px);
+  }
+  100% {
+    transform: rotate(-15deg) translate(0,0);
+  }
+}
+
+.claw-marks {
+  position: absolute;
+  right: -2px;
+  top: 92px;
+  z-index: 10;
+  display: flex;
+  gap: 5px;
+  opacity: 0;
+  transform: rotate(-20deg) scale(.2);
+  color: #f6a9c4;
+  font-family: Arial, sans-serif;
+  font-size: 31px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.cat-container.scratching .claw-marks {
+  animation: clawAppear 1.1s ease 3;
+}
+
+@keyframes clawAppear {
+  0%,100% {
+    opacity: 0;
+    transform: rotate(-20deg) scale(.2);
+  }
+  25%,65% {
+    opacity: 1;
+    transform: rotate(-20deg) scale(1);
+  }
+}
+
+.scratch-spark {
+  position: absolute;
+  top: 62px;
+  right: 4px;
+  z-index: 10;
+  font-size: 23px;
+  opacity: 0;
+}
+
+.cat-container.scratching .scratch-spark {
+  animation: sparkPop .7s ease 3;
+}
+
+@keyframes sparkPop {
+  0%,100% { opacity: 0; transform: scale(.2) rotate(-30deg); }
+  40% { opacity: 1; transform: scale(1.3) rotate(15deg); }
+}
+
+.cat-hint {
+  color: #b4c5b6;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* PASSWORD */
+
+.password-card {
+  width: min(100%, 370px);
+  background: #fdf6ed;
+  color: #334a3d;
+  padding: 35px 25px;
+  border-radius: 23px;
+  box-shadow: 0 20px 70px #0006;
+}
+
+.password-card h2 { font-size: 25px; }
+
+.password-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 12px 0 22px;
+  color: #718274;
+}
+
+.password-card input {
+  width: 100%;
+  border: 1px solid #cddbc9;
+  background: #f8f9f3;
+  border-radius: 12px;
+  padding: 14px;
+  outline: none;
+  text-align: center;
+  color: #344a3b;
+  letter-spacing: 2px;
+}
+
+.password-card .primary-btn { width: 100%; }
+
+#error {
+  color: #d36d86;
+  font-size: 11px;
+  margin-top: 12px;
+  min-height: 15px;
+}
+
+/* MEMORIES */
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 650px);
+  gap: 15px;
+  margin-top: 27px;
+}
+
+.memory {
+  background: #f9f2e9;
+  color: #425446;
+  padding: 9px;
+  border-radius: 7px;
+  transform: rotate(var(--r));
+  box-shadow: 0 8px 25px #0003;
+}
+
+.memory .photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9e1d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+
+.memory img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.memory p {
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+  margin: 11px 0 5px;
+}
+
+.memory small {
+  font-size: 9px;
+  color: #87978a;
+}
+
+.memory img.broken {
+  display: none;
+}
+
+.photo-error {
+  display: none;
+  color: #758777;
+  font-size: 12px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  width: min(100%, 470px);
+  text-align: left;
+  margin-top: 25px;
+}
+
+.event {
+  padding: 17px 18px;
+  border-left: 2px solid #b9d6bb;
+  margin-left: 12px;
+  position: relative;
+  background: #ffffff0a;
+  margin-bottom: 13px;
+  border-radius: 0 12px 12px 0;
+}
+
+.event:before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #eeb5c8;
+  box-shadow: 0 0 15px #eeb5c877;
+}
+
+.event h3 {
+  color: #f0b7ca;
+  font-size: 16px;
+}
+
+.event p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c3c9c3;
+  margin-top: 7px;
+}
+
+/* LETTER */
+
+.envelope {
+  width: min(100%, 450px);
+  background: #f9f2e9;
+  color: #455849;
+  padding: 27px;
+  border-radius: 15px;
+  text-align: left;
+  box-shadow: 0 15px 40px #0003;
+  margin-top: 25px;
+}
+
+.envelope h3 {
+  font-family: "Great Vibes", cursive;
+  font-size: 30px;
+  color: #b66d86;
+  margin-bottom: 15px;
+}
+
+.envelope p {
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* GARDEN */
+
+#page7 {
+  background:
+    radial-gradient(ellipse at 50% 100%, #345c43 0%, #142a26 45%, #09151a 100%);
+}
+
+.garden {
+  width: 100%;
+  max-width: 700px;
+  height: 330px;
+  position: relative;
+  margin: 12px auto;
+  overflow: hidden;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 65px;
+  background: linear-gradient(#315b3e, #173323);
+  border-radius: 50% 50% 0 0;
+}
+
+.flower {
+  position: absolute;
+  bottom: 48px;
+  width: 50px;
+  height: 180px;
+  transform-origin: bottom center;
+  animation: grow 1.7s ease both;
+}
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.stem {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  width: 4px;
+  height: 115px;
+  background: linear-gradient(#78a87a, #396a48);
+  border-radius: 5px;
+}
+
+.leaf {
+  position: absolute;
+  width: 23px;
+  height: 12px;
+  background: #78ad78;
+  border-radius: 100% 0 100% 0;
+}
+
+.leaf.one {
+  bottom: 50px;
+  left: 1px;
+  transform: rotate(25deg);
+}
+
+.leaf.two {
+  bottom: 75px;
+  right: 0;
+  transform: rotate(70deg);
+}
+
+.bloom {
+  position: absolute;
+  top: 7px;
+  left: 4px;
+  width: 42px;
+  height: 42px;
+  animation: bloom 2s ease both;
+  animation-delay: .7s;
+  transform: scale(0);
+}
+
+@keyframes bloom {
+  0% { transform: scale(0) rotate(-50deg); }
+  75% { transform: scale(1.15) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.petal {
+  position: absolute;
+  left: 13px;
+  top: 0;
+  width: 16px;
+  height: 23px;
+  border-radius: 50% 50% 45% 45%;
+  background: #f7a9c4;
+  transform-origin: 50% 21px;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.center {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: #ffebae;
+  border-radius: 50%;
+  top: 15px;
+  left: 15px;
+  z-index: 3;
+  box-shadow: 0 0 12px #ffe7a4;
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 22px;
+  animation: fly 5s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  from { transform: translate(0, 10px) rotate(-15deg); }
+  to { transform: translate(35px, -35px) rotate(15deg); }
+}
+
+.final-message {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1.5s ease;
+  position: relative;
+  z-index: 5;
+}
+
+.final-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-message h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  color: #f6c5d6;
+  text-shadow: 0 0 30px #f1a9c455;
+}
+
+.final-message p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #d5e4d4;
+  margin-top: 12px;
+}
+
+.petal-fall {
+  position: fixed;
+  top: -30px;
+  z-index: 30;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 400px) {
+  .memory-grid { gap: 11px; }
+  .memory { padding: 7px; }
+  .memory p { font-size: 11px; }
+  .garden { height: 260px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="nav" id="nav" style="display:none">
+  <i class="done"></i><i></i><i></i><i></i><i></i>
+</div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="eyebrow">A little world made for you</div>
+
+  <h1 class="script" style="font-size:55px">Vya's Garden</h1>
+
+  <div class="cat-container" id="cat" onclick="catScratch()">
+
+    <div class="cat-ear left"></div>
+    <div class="cat-ear right"></div>
+
+    <div class="cat-body"></div>
+
+    <div class="cat-head">
+      <div class="cat-eye left"></div>
+      <div class="cat-eye right"></div>
+      <div class="cat-cheek left"></div>
+      <div class="cat-cheek right"></div>
+      <div class="cat-nose"></div>
+      <div class="cat-mouth">ᴗ</div>
+    </div>
+
+    <div class="cat-bow">🎀</div>
+
+    <div class="cat-paw left"></div>
+    <div class="cat-paw right"></div>
+
+    <!-- MOVING SCRATCH PAW -->
+    <div class="scratch-arm"></div>
+
+    <!-- THREE SCRATCH MARKS -->
+    <div class="claw-marks">
+      <span>/</span><span>/</span><span>/</span>
+    </div>
+
+    <div class="scratch-spark">✦</div>
+
+  </div>
+
+  <div class="cat-hint">Tap the kitty to get scratched! 🐾</div>
+
+  <p class="description" id="catText">
+    Meow... aku punya sesuatu yang spesial buat kamu.
+    Tapi kamu harus masuk ke taman rahasia dulu.
+  </p>
+
+  <button class="primary-btn" onclick="go(2)">Enter the little world ✦</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="password-card">
+    <div style="font-size:42px;margin-bottom:12px">🔐</div>
+    <h2>Secret Garden</h2>
+    <p>
+      Taman ini cuma punya satu kunci.
+      Masukkan password rahasia untuk membuka pintunya.
+    </p>
+
+    <input id="password" type="password" placeholder="Enter secret password">
+
+    <button class="primary-btn" onclick="checkPassword()">Unlock my garden ♡</button>
+    <div id="error"></div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="eyebrow">Welcome to your safe little place</div>
+  <h1 class="script" style="font-size:55px">Hello, Vya ♡</h1>
+
+  <p class="description">
+    Malam ini, aku ingin mengajak kamu berjalan sebentar
+    melewati beberapa cerita dan kenangan.
+  </p>
+
+  <div style="font-size:45px;margin:25px">🌙 ✨ 🌷</div>
+
+  <button class="primary-btn" onclick="go(4)">Let's explore →</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+  <div class="eyebrow">Collected moments</div>
+  <h2 class="script" style="font-size:45px">Our Memories</h2>
+
+  <p class="description">Little moments, big meanings.</p>
+
+  <div class="memory-grid">
+
+    <div class="memory" style="--r:-2deg">
+      <div class="photo">
+        <img
+          src="https://cdn.imagetourls.com/uploads/tyImg/tSZMo5kf.jpg"
+          alt="Memory 1"
+          loading="eager"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="photo-error">Photo unavailable</span>
+      </div>
+      <p>A beautiful day</p>
+      <small>Memory no. 01</small>
+    </div>
+
+    <div class="memory" style="--r:2deg">
+      <div class="photo">
+        <img
+          src="https://cdn.imagetourls.com/uploads/tyImg/29vFgpUT.jpg"
+          alt="Memory 2"
+          loading="eager"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="photo-error">Photo unavailable</span>
+      </div>
+      <p>Sweet little things</p>
+      <small>Memory no. 02</small>
+    </div>
+
+    <div class="memory" style="--r:2deg">
+      <div class="photo">
+        <img
+          src="https://cdn.imagetourls.com/uploads/tyImg/inSmecTY.jpg"
+          alt="Memory 3"
+          loading="eager"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="photo-error">Photo unavailable</span>
+      </div>
+      <p>Just us</p>
+      <small>Memory no. 03</small>
+    </div>
+
+    <div class="memory" style="--r:-2deg">
+      <div class="photo">
+        <img
+          src="https://user68757.na.imgto.link/public/20261231/b512132edd40cb88000d28c5-img-20261111-223801-579-5.avif"
+          alt="Memory 4"
+          loading="eager"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="photo-error">Photo unavailable</span>
+      </div>
+      <p>Forever a favorite</p>
+      <small>Memory no. 04</small>
+    </div>
+
+  </div>
+
+  <button class="primary-btn" onclick="go(5)">Continue our story →</button>
+  <button class="secondary-btn" onclick="go(3)">← Back</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+  <div class="eyebrow">Every chapter matters</div>
+  <h2 class="script" style="font-size:45px">Our Little Story</h2>
+
+  <div class="timeline">
+    <div class="event">
+      <h3>01 — The Beginning 🌱</h3>
+      <p>Semua cerita indah selalu punya awal. Dan setiap awal punya kisahnya sendiri.</p>
+    </div>
+
+    <div class="event">
+      <h3>02 — Little Happiness 🌷</h3>
+      <p>Hal sederhana, obrolan random, dan tawa kecil yang membuat semuanya terasa berharga.</p>
+    </div>
+
+    <div class="event">
+      <h3>03 — More Memories ✨</h3>
+      <p>Masih banyak halaman kosong yang menunggu untuk diisi dengan cerita baru.</p>
+    </div>
+  </div>
+
+  <button class="primary-btn" onclick="go(6)">A letter for you →</button>
+  <button class="secondary-btn" onclick="go(4)">← Back</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+  <div class="eyebrow">Something I wanted to say</div>
+  <h2 class="script" style="font-size:45px">Dear Vya...</h2>
+
+  <div class="envelope">
+    <h3>To someone special ♡</h3>
+    <p>
+      Hai Vya,
+
+      <br><br>
+
+      Terima kasih sudah menjadi bagian dari cerita tahun ini.
+      Aku harap semua hal baik selalu menemukan jalan untuk datang kepadamu.
+
+      <br><br>
+
+      Semoga tahun 2027 menjadi tahun yang penuh kesempatan,
+      kebahagiaan, dan hal-hal yang selama ini kamu impikan.
+
+      <br><br>
+
+      Jangan lupa untuk selalu menghargai dirimu sendiri.
+      Kamu sudah berjalan sejauh ini, dan itu sesuatu yang patut dibanggakan.
+
+      <br><br>
+
+      Let's make another beautiful chapter.
+
+      <br><br>
+
+      <span style="color:#b66d86;font-weight:bold">Happy New Year, Vya ♡</span>
+    </p>
+  </div>
+
+  <button class="primary-btn" onclick="go(7)">Open the final surprise ✨</button>
+  <button class="secondary-btn" onclick="go(5)">← Back</button>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page" id="page7">
+  <div class="eyebrow">One last little wish</div>
+
+  <h2 class="script" style="font-size:43px">A Garden for You</h2>
+
+  <p class="description">
+    Taman ini mungkin awalnya gelap...
+    tapi lihat apa yang terjadi saat kamu datang.
+  </p>
+
+  <div class="garden" id="garden">
+    <div class="ground"></div>
+
+    <div class="flower" style="left:8%;animation-delay:.1s">
+      <div class="stem"></div>
+      <div class="leaf one"></div>
+      <div class="leaf two"></div>
+      <div class="bloom">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower" style="left:25%;height:210px;animation-delay:.5s">
+      <div class="stem" style="height:150px"></div>
+      <div class="leaf one"></div>
+      <div class="leaf two"></div>
+      <div class="bloom">
+        <div class="petal" style="background:#f5d3a3"></div>
+        <div class="petal" style="background:#f5d3a3"></div>
+        <div class="petal" style="background:#f5d3a3"></div>
+        <div class="petal" style="background:#f5d3a3"></div>
+        <div class="petal" style="background:#f5d3a3"></div>
+        <div class="petal" style="background:#f5d3a3"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower" style="left:45%;animation-delay:.8s">
+      <div class="stem"></div>
+      <div class="leaf one"></div>
+      <div class="leaf two"></div>
+      <div class="bloom">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower" style="left:65%;height:205px;animation-delay:1.1s">
+      <div class="stem" style="height:145px"></div>
+      <div class="leaf one"></div>
+      <div class="leaf two"></div>
+      <div class="bloom">
+        <div class="petal" style="background:#d5b8ed"></div>
+        <div class="petal" style="background:#d5b8ed"></div>
+        <div class="petal" style="background:#d5b8ed"></div>
+        <div class="petal" style="background:#d5b8ed"></div>
+        <div class="petal" style="background:#d5b8ed"></div>
+        <div class="petal" style="background:#d5b8ed"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="flower" style="left:85%;animation-delay:1.4s">
+      <div class="stem"></div>
+      <div class="leaf one"></div>
+      <div class="leaf two"></div>
+      <div class="bloom">
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="butterfly" style="left:15%;top:30%">🦋</div>
+    <div class="butterfly" style="right:15%;top:15%;animation-delay:1s">🦋</div>
+    <div class="butterfly" style="left:48%;top:10%;animation-delay:2s">✨</div>
+  </div>
+
+  <div class="final-message" id="finalMessage">
+    <h1>Happy New Year 2027</h1>
+    <h2 class="script" style="font-size:43px;margin-top:7px">For Vya ♡</h2>
+    <p>
+      May your days bloom like these flowers.<br>
+      May your dreams find their way to you.<br>
+      And may happiness always find you. 🌷
+    </p>
+  </div>
+
+  <button class="primary-btn" id="bloomBtn" onclick="bloomGarden()">
+    Make a wish ✨
+  </button>
+
+  <button class="secondary-btn" onclick="go(6)">← Back</button>
+</section>
+
+<script>
+const SECRET_PASSWORD = "vya2027";
+
+let bloomed = false;
+
+/* STARS */
+function makeStars() {
+  const holder = document.getElementById("stars");
+
+  for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+    holder.appendChild(star);
+  }
+}
+
+makeStars();
+
+/* PAGE NAVIGATION */
+function go(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number).classList.add("active");
+
+  const nav = document.getElementById("nav");
+  nav.style.display = number >= 3 ? "flex" : "none";
+
+  nav.querySelectorAll("i").forEach((dot, index) => {
+    dot.classList.toggle("done", index < number - 2);
+  });
+
+  if (number === 7) {
+    bloomed = false;
+    document.getElementById("finalMessage").classList.remove("show");
+    document.getElementById("bloomBtn").style.display = "inline-block";
+  }
+
+  window.scrollTo(0, 0);
+}
+
+/* PASSWORD */
+function checkPassword() {
+  const input = document.getElementById("password");
+  const error = document.getElementById("error");
+
+  if (input.value === SECRET_PASSWORD) {
+    error.textContent = "Unlocked! Welcome, Vya ♡";
+    setTimeout(() => go(3), 600);
+  } else {
+    error.textContent = "Password belum tepat. Try again ♡";
+    input.value = "";
+  }
+}
+
+document.getElementById("password").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkPassword();
+});
+
+/* CAT SCRATCH ANIMATION */
+let scratchTimer;
+
+function catScratch() {
+  const cat = document.getElementById("cat");
+  const message = document.getElementById("catText");
+
+  clearTimeout(scratchTimer);
+
+  cat.classList.remove("scratching");
+
+  // Restart the animation every time the cat is tapped
+  void cat.offsetWidth;
+
+  cat.classList.add("scratching");
+
+  message.textContent = "MEOWWW! SRAAATCH! 🐾 Jangan ganggu kitty!";
+
+  scratchTimer = setTimeout(() => {
+    cat.classList.remove("scratching");
+    message.textContent = "Hehehe... kucingnya sudah selesai nyakar. Tap lagi! ♡";
+  }, 2300);
+}
+
+/* FALLING PETALS */
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal-fall";
+  petal.textContent = ["🌸", "🌷", "✿", "♡"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (12 + Math.random() * 19) + "px";
+  petal.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 9500);
+}
+
+/* FINAL GARDEN */
+function bloomGarden() {
+  if (bloomed) return;
+
+  bloomed = true;
+
+  document.getElementById("finalMessage").classList.add("show");
+  document.getElementById("bloomBtn").style.display = "none";
+
+  for (let i = 0; i < 55; i++) {
+    setTimeout(createPetal, i * 110);
+  }
+
+  const garden = document.getElementById("garden");
+
+  garden.style.filter = "brightness(1.4)";
+  garden.style.transition = "filter 2s ease";
+
+  setTimeout(() => {
+    garden.style.filter = "brightness(1)";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
